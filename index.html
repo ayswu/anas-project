@@ -1,0 +1,1319 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<title>THE ANAS PROJECT</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap');
+
+:root{
+  --bg:#080b16;
+  --panel:#111827;
+  --panel2:#151e30;
+  --gold:#d9b76c;
+  --red:#a83c50;
+  --blue:#6f91c9;
+  --white:#f2f3f7;
+  --muted:#9aa5b8;
+  --line:#293449;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--white);
+  background:
+    radial-gradient(ellipse at 20% 10%,#17233b 0,transparent 42%),
+    radial-gradient(ellipse at 90% 90%,#241522 0,transparent 38%),
+    var(--bg);
+  font-family:'Cairo',sans-serif;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;
+  opacity:.23;
+  background-image:radial-gradient(#fff 1px,transparent 1px);
+  background-size:45px 45px;
+}
+*{scroll-behavior:smooth}
+button{font-family:inherit;cursor:pointer}
+.screen{
+  display:none;
+  min-height:100vh;
+  width:100%;
+  padding:30px 18px;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+.screen.active{display:flex}
+.container{width:min(680px,100%);margin:auto}
+.panel{
+  background:linear-gradient(145deg,rgba(22,31,49,.96),rgba(12,17,30,.97));
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:clamp(22px,5vw,38px);
+  box-shadow:0 20px 70px #0008;
+}
+.logo{
+  font-family:'Orbitron',sans-serif;
+  color:var(--gold);
+  font-size:clamp(23px,6vw,39px);
+  font-weight:800;
+  letter-spacing:2px;
+  direction:ltr;
+  text-align:center;
+  text-shadow:0 0 22px #d9b76c44;
+}
+.subtitle{
+  color:var(--muted);
+  text-align:center;
+  font-size:13px;
+  letter-spacing:3px;
+  direction:ltr;
+  margin-top:7px;
+}
+.line{
+  width:75px;height:2px;
+  background:var(--gold);
+  margin:25px auto;
+  box-shadow:0 0 15px var(--gold);
+}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(24px,6vw,34px);line-height:1.5}
+h2{font-size:23px}
+p{line-height:2}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.small{font-size:13px;color:var(--muted)}
+.btn{
+  display:block;
+  width:100%;
+  border:1px solid #9b8050;
+  color:#15120d;
+  background:linear-gradient(120deg,#e4c982,#b9954e);
+  padding:14px 20px;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:800;
+  margin-top:16px;
+  transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.secondary{
+  color:var(--white);
+  background:#1b2639;
+  border-color:#394961;
+}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.tag{
+  display:inline-block;
+  color:var(--gold);
+  border:1px solid #78643c;
+  border-radius:30px;
+  padding:5px 13px;
+  font-size:12px;
+  letter-spacing:1px;
+}
+.terminal{
+  direction:ltr;
+  text-align:left;
+  color:#8eabc9;
+  background:#080e19;
+  border:1px solid #26364c;
+  border-radius:10px;
+  padding:14px;
+  font:12px/2 monospace;
+  margin:22px 0;
+}
+.blink{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+.progress-wrap{
+  background:#263246;
+  height:6px;
+  border-radius:20px;
+  overflow:hidden;
+  margin:20px 0 8px;
+}
+.progress{
+  width:0;height:100%;
+  background:linear-gradient(90deg,var(--red),var(--gold));
+  transition:width .4s;
+}
+.progress-label{
+  display:flex;justify-content:space-between;
+  color:var(--muted);font-size:12px;
+}
+.question-number{color:var(--gold);font-size:13px;letter-spacing:1px}
+.question{
+  font-size:clamp(18px,4vw,22px);
+  line-height:1.85;
+  margin:12px 0 20px;
+}
+.hint-box{
+  background:#0d1524;
+  border-right:3px solid var(--gold);
+  padding:12px 15px;
+  border-radius:10px;
+  font-size:14px;
+  color:#e2cfa0;
+  margin-top:14px;
+  line-height:1.8;
+}
+.reveal-box{
+  background:#1b1322;
+  border:1px dashed #a83c50;
+  padding:12px 15px;
+  border-radius:10px;
+  font-size:14px;
+  color:#ffc0c9;
+  margin-top:12px;
+  line-height:1.8;
+}
+.text-answer-wrap{display:grid;gap:10px}
+.text-input{
+  width:100%;
+  background:#080e19;
+  border:1px solid #43516a;
+  border-radius:12px;
+  padding:15px 16px;
+  color:var(--gold);
+  font:17px 'Cairo',sans-serif;
+  outline:none;
+  text-align:center;
+  transition:.2s;
+}
+.text-input:focus{border-color:var(--gold)}
+.feedback{
+  min-height:28px;
+  margin-top:14px;
+  font-size:14px;
+  line-height:1.75;
+  color:var(--muted);
+}
+.attempts-badge{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:6px;
+  text-align:left;
+}
+.stage-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;margin:25px 0;
+}
+.stage{
+  border:1px solid var(--line);
+  background:#111a2a;
+  border-radius:13px;
+  padding:16px 10px;
+  text-align:center;
+}
+.stage .num{font:22px 'Orbitron';color:var(--gold)}
+.stage.done{border-color:#568d73;background:#132a25}
+.stage.locked{opacity:.42}
+.stage-name{font-size:13px;margin-top:7px}
+.icon{font-size:27px;margin-bottom:5px}
+.hidden{display:none!important}
+.big-number{
+  font:clamp(30px,9vw,54px) 'Orbitron';
+  color:var(--gold);
+  direction:ltr;
+  text-align:center;
+  margin:25px 0 5px;
+}
+.countdown{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;margin:22px 0;
+}
+.time-box{
+  background:#111c2d;
+  border:1px solid var(--line);
+  padding:12px 5px;
+  border-radius:10px;
+  text-align:center;
+}
+.time-box strong{
+  display:block;font:20px 'Orbitron';color:var(--gold);
+  direction:ltr;
+}
+.time-box span{font-size:11px;color:var(--muted)}
+.signature{
+  direction:ltr;text-align:left;
+  font:italic 20px Georgia;
+  color:var(--gold);
+  margin-top:16px;
+}
+.code-input{
+  direction:ltr;text-align:center;
+  letter-spacing:5px;
+  font:22px 'Orbitron';
+  color:var(--gold);
+  width:100%;
+  background:#080e19;
+  border:1px solid #43516a;
+  border-radius:12px;
+  padding:15px;
+  outline:none;
+}
+.celebrate{
+  font-size:42px;text-align:center;
+  animation:float 2s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-9px)}}
+footer{
+  text-align:center;color:#657187;
+  font-size:11px;margin-top:25px;
+}
+@media(max-width:520px){
+  .stage-grid{grid-template-columns:1fr}
+  .panel{padding:22px 17px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<!-- ملف الأغنية داخل فولدر audio بجوار index.html -->
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="audio/from-the-start.mp3" type="audio/mpeg">
+</audio>
+
+<!-- START -->
+<section class="screen active" id="start">
+ <div class="container panel center">
+  <div class="tag">CLASSIFIED PROJECT · 2027</div>
+  <div style="height:22px"></div>
+  <div class="logo">THE ANAS<br>PROJECT</div>
+  <div class="subtitle">A SPECIAL INVESTIGATION</div>
+  <div class="line"></div>
+  <h1>أهلًا بيك في المهمة يا أنس .</h1>
+  <p class="muted">
+   قدامك 3 ملفات، وكل ملف جواه أسئلة هتكتب إجابتها بنفسك من غير اختيارات.
+   استخدم دماغك كويس... ولو عكّيت مرتين هنحنّ عليك بتلميح صغير 👀
+
+   بما انها فترة امتحانات مجاتش عليا يعني 😂
+  </p>
+  <div class="terminal">
+   > INITIALIZING PROJECT...<br>
+   > SUBJECT IDENTIFIED: ANAS<br>
+   > MODE: MANUAL INPUT ONLY<br>
+   > MISSION STATUS: WAITING<span class="blink">_</span>
+  </div>
+  <p class="small">جاهز تبدأ؟</p>
+  <button class="btn" onclick="startLoading()">ابدأ المهمة</button>
+  <button class="btn secondary" onclick="toggleSound()" id="soundBtn">تشغيل المؤثرات الصوتية: OFF</button>
+  <footer>DESIGNED WITH A LITTLE BIT OF MYSTERY ✦</footer>
+ </div>
+</section>
+
+<!-- LOADING -->
+<section class="screen" id="loading">
+ <div class="container panel center">
+  <div class="logo">DECRYPTING</div>
+  <div class="line"></div>
+  <div class="terminal" id="loadingText">
+   > ACCESSING SECRET FILES...<br>
+   > REMOVING MULTIPLE CHOICE OPTIONS...
+  </div>
+  <div class="progress-wrap"><div class="progress" id="loadProgress"></div></div>
+  <p class="muted" id="loadStatus">جاري تجهيز الملفات...</p>
+ </div>
+</section>
+
+<!-- MISSION -->
+<section class="screen" id="mission">
+ <div class="container panel center">
+  <div class="tag">MISSION BRIEFING</div>
+  <h1 style="margin-top:20px">المهمة بدأت.</h1>
+  <p class="muted">
+   كل ملف ليه طابعه الخاص. اكتب الإجابة الصح عشان تعدّي... انا واثقه فيك مش هتغلط لا 😂
+  </p>
+  <div class="stage-grid" id="stageGrid"></div>
+  <button class="btn" onclick="openNextStage()">افتح الملف المتاح</button>
+  <button class="btn secondary" onclick="showScreen('start')">رجوع</button>
+ </div>
+</section>
+
+<!-- STAGE INTRO -->
+<section class="screen" id="stageIntro">
+ <div class="container panel center">
+  <div class="tag" id="introTag">FILE 01</div>
+  <div class="celebrate" id="introIcon">🎬</div>
+  <h1 id="introTitle">عنوان الملف</h1>
+  <div class="line"></div>
+  <p class="muted" id="introText"></p>
+  <button class="btn" onclick="beginStage()">افتح الملف</button>
+  <button class="btn secondary" onclick="showScreen('mission')">العودة للملفات</button>
+ </div>
+</section>
+
+<!-- QUIZ -->
+<section class="screen" id="quiz">
+ <div class="container panel">
+  <div class="progress-label">
+   <span id="stageLabel">FILE 01</span>
+   <span id="questionCounter">01 / 04</span>
+  </div>
+  <div class="progress-wrap"><div class="progress" id="quizProgress"></div></div>
+  <div class="question-number" id="questionCategory">QUESTION 01</div>
+  <div class="question" id="questionText"></div>
+
+  <div class="text-answer-wrap">
+   <input class="text-input" id="answerInput" placeholder="اكتب إجابتك هنا..." autocomplete="off">
+   <button class="btn" id="submitBtn" onclick="checkUserAnswer()">تأكيد الإجابة</button>
+  </div>
+
+  <div class="attempts-badge" id="attemptsBadge">عدد المحاولات الغلط: 0</div>
+  <div class="feedback" id="feedback"></div>
+  <div class="hint-box hidden" id="hintBox"></div>
+  <div class="reveal-box hidden" id="revealBox"></div>
+
+  <button class="btn hidden" id="nextQuestion" onclick="nextQuestion()">السؤال التالي</button>
+ </div>
+</section>
+
+<!-- STAGE COMPLETE -->
+<section class="screen" id="stageComplete">
+ <div class="container panel center">
+  <div class="celebrate">✦</div>
+  <div class="tag">FILE COMPLETED</div>
+  <h1 style="margin-top:20px">الملف اتقفل بنجاح.</h1>
+  <p class="muted" id="completeText"></p>
+  <div class="big-number" id="completedCount">00/12</div>
+  <p class="small">QUESTIONS SOLVED</p>
+  <button class="btn" onclick="returnToMission()">كمّل التحقيق</button>
+ </div>
+</section>
+
+<!-- FINAL CODE -->
+<section class="screen" id="finalCode">
+ <div class="container panel center">
+  <div class="tag">FINAL SECURITY CHECK</div>
+  <h1 style="margin-top:20px">وصلت للمرحلة الأخيرة.</h1>
+  <p class="muted">
+   فيه تاريخ ووقت ليهم معنى خاص في الحكاية دي.
+   جمع الأرقام واكتب الشفرة من غير فواصل.
+  </p>
+  <div class="terminal">
+   > DATE: ?? / ?? / ????<br>
+   > TIME: ??:?? ??<br>
+   > FORMAT: DDMMYYYYHHMM
+  </div>
+  <input class="code-input" id="secretCode" maxlength="12" placeholder="____________" inputmode="numeric">
+  <div class="feedback" id="codeFeedback"></div>
+  <button class="btn" onclick="checkCode()">فك التشفير</button>
+ </div>
+</section>
+
+<!-- FINAL -->
+<section class="screen" id="final">
+ <div class="container panel">
+  <div class="celebrate">🎂 ✨</div>
+  <div class="logo" style="font-size:30px">MISSION COMPLETE</div>
+  <div class="line"></div>
+  <h1 class="center">كل سنة وإنت طيب يا أنس ❤️</h1>
+  <p class="muted center">
+   وصلت لنهاية المهمة... بس دي مش نهاية الحكاية.
+  </p>
+
+  <div class="countdown" id="countdown">
+   <div class="time-box"><strong id="days">00</strong><span>يوم</span></div>
+   <div class="time-box"><strong id="hours">00</strong><span>ساعة</span></div>
+   <div class="time-box"><strong id="minutes">00</strong><span>دقيقة</span></div>
+   <div class="time-box"><strong id="seconds">00</strong><span>ثانية</span></div>
+  </div>
+  <p class="small center" id="birthdayStatus"></p>
+
+  <div class="line"></div>
+  <h2 class="center gold">A MESSAGE FOR YOU</h2>
+  <p class="muted center">فيه رسالة مستنياك هنا...</p>
+
+  <div id="birthdayMessage" style="white-space:pre-wrap;line-height:2.1;background:#0d1524;padding:18px;border-radius:14px;border:1px solid #293449;">كل سنة وإنت طيب يا أنس... (اكتبي رسالتك هنا)</div>
+
+  <div class="signature">— Omnia</div>
+  <button class="btn secondary" onclick="resetProject()" style="margin-top:25px">إعادة التحقيق من الأول</button>
+  <footer>END OF FILE · BEGINNING OF SOMETHING SPECIAL ✨</footer>
+ </div>
+</section>
+
+<script>
+
+/* ==========================================
+   THE ANAS PROJECT
+   الأسئلة والإجابات والتلميحات
+========================================== */
+
+const stages = [
+{
+ title:"ملف المسلسلات",
+ icon:"🎬",
+ intro:"ده تسخين بس ركز وجاوب صح من اول مره... 👀",
+ questions:[
+  {
+   category:"SERIES 01",
+   q:"أول مسلسل احنا شوفنا سوا تقدر تقول لي كان إيه؟",
+   accepted:["death's game","deaths game","death game","لعبة الموت","لعبه الموت"],
+   hint:"💡 تلميح: مسلسل كوري قصير وفكرته كلها حوالين تجربة الموت أكتر من مرة.",
+   revealAnswer:"Death's Game",
+   rightMsg:"عاش! فاكر البداية تمام 👏"
+  },
+  {
+   category:"SERIES 02",
+   q:"المسلسل اللي خرجنا بره دائرة تصنيف مسلسلات احنا كنا غرقانين فيها فترة؟",
+   accepted:["silo","سايلو"],
+   hint:"💡 تلميح: عمل ديستوبي تحت الأرض غير مود الجريمة والقتل اللي كنا فيه.",
+   revealAnswer:"Silo",
+   rightMsg:"مظبوط! Silo كسر المود تمامًا."
+  },
+  {
+   category:"SERIES 03",
+   q:"في وسط كل الترشيحات اللي انت كنت عمال تديها لي، في مسلسل أنا رشحته لك وانت شوفته، إيه هو؟",
+   accepted:["trauma code","the trauma code","تروما كود"],
+   hint:"💡 تلميح: مسلسل طبي سريع الإيقاع.",
+   revealAnswer:"Trauma Code",
+   rightMsg:"أخيرًا افتكرت حاجة من ترشيحاتي أنا 😂👏"
+  },
+  {
+   category:"SERIES 04",
+   q:"كورس التراثيات: لما عرفت إن خبرتي معدومة في المسلسلات المصري القديمة، المسلسل اللي انت رشحته وكنت متحمس إني أشوفه كان إيه؟",
+   accepted:["رأفت الهجان","رافت الهجان"],
+   hint:"💡 تلميح: مسلسل مصري قديم شهير جدًا ببطولة محمود عبد العزيز.",
+   revealAnswer:"رأفت الهجان",
+   rightMsg:"10/10! أستاذ في التراث المصري."
+  }
+ ]
+},
+{
+ title:"ملف الكورة والأهلي",
+ icon:"⚽",
+ intro:"دخلنا في منطقتك بقى... بس ماتفتكرش إنها أسئلة سهلة، دي أسئلة لمدمني الكورة والأهلي بجد 😈",
+ questions:[
+  {
+   category:"FOOTBALL 01",
+   q:"في نهائي أفريقيا 2020 بين الأهلي والزمالك، الدقيقة 86 بالتحديد، مين اللي لمس الكورة قبل التسديدة الشهيرة ومين صاحب التمريرة اللي سبقت الهدف؟",
+   keywords:[["السولية","السوليه","عمرو السولية","عمرو السوليه"],["فتوح","احمد فتوح","أحمد فتوح","مصطفى محمد","مدافع"]],
+   hint:"💡 تلميح: لاعب خط وسط مدافع معروف بتمريراته الطويلة (السولية)، والكرة ارتدت من مدافع الزمالك (فتوح) قبل ما أفشة يشوطها في المقص.",
+   revealAnswer:"عمرو السولية وأحمد فتوح",
+   rightMsg:"يا ابن اللعيبة! تفصيلة للمدمنين بس 👏"
+  },
+  {
+   category:"FOOTBALL 02",
+   q:"في إياب نهائي دوري أبطال أفريقيا 2023 في كازابلانكا، الدقيقة كام بالظبط اللي الأهلي سجل فيها هدف التعادل اللي حسم اللقب؟",
+   accepted:["78","٧٨","الدقيقة 78","الدقيقه 78","78'"],
+   hint:"💡 تلميح: في الربع ساعة الأخيرة من الشوط التاني، بعد ركنية اتلعبت على القائم الأول برأسية محمد عبد المنعم.",
+   revealAnswer:"78",
+   rightMsg:"رأسية عبد المنعم التاريخية في الدقيقة 78! مظبوط."
+  },
+  {
+   category:"FOOTBALL 03",
+   q:"في تاريخ مواجهات الأهلي والزمالك في الدوري المصري، إيه أكبر نتيجة فوز حققها الأهلي على الزمالك في مباراة قمة رسمية؟",
+   accepted:["6-0","6 - 0","6/0","0-6","٦-٠","ستة صفر","سته صفر","6 صفر"],
+   hint:"💡 تلميح: نتيجة تاريخية قديمة جدًا في عصر البدايات (سنة 1942)، رقمها كبير ومشهور في إحصائيات القمة.",
+   revealAnswer:"6-0",
+   rightMsg:"تاريخي! 6-0 فعلاً."
+  },
+  {
+   category:"FOOTBALL 04",
+   q:"في النسخة اللي الأهلي كسب فيها دوري أبطال أفريقيا 2020، مين كان هداف الأهلي في البطولة دي؟",
+   accepted:["مروان محسن","مروان"],
+   hint:"💡 تلميح: مهاجم سجل 4 أهداف وتصدر قائمة هدافي الأهلي في النسخة دي.",
+   revealAnswer:"مروان محسن",
+   rightMsg:"إجابة صادمة لناس كتير بس إنت جبتها 😂👏"
+  },
+  {
+   category:"FOOTBALL 05",
+   q:"من الناحية التحليلية والتكتيكية، لما فريق بيلعب بـ low block متماسك جدًا وبيقفل المساحات في العمق، إيه أكتر آلية بتكسر التكتل ده من غير ما تعتمد على الحظ أو الكرات الطويلة العشوائية؟",
+   keywords:[["تغيير","تبديل","تحريك","بين الخطوط","الأطراف","الاطراف","1 ضد 1","عزل","التفوق العددي","switch","switching"]],
+   hint:"💡 تلميح: تحريك الكرة بسرعة بين الخطوط وتغيير نقطة اللعب (Switching play) لعزل ظهير أو جناح في موقف 1 ضد 1.",
+   revealAnswer:"تغيير نقطة اللعب واللعب بين الخطوط",
+   rightMsg:"تحليل محلل أداء محترف 100% 📊🔥"
+  }
+ ]
+},
+{
+ title:"التفاصيل المستخبية",
+ icon:"🔐",
+ intro:"آخر ملف قبل القفل الكبير... نشوف مركز في تفاصيلك ولا محتاج حد يفكرك بنفسك 😂",
+ questions:[
+  {
+   category:"DETAILS 01",
+   q:"لو قاعدين نطلب أكل ومحتاجين ننجز من غير ما نلبس في حاجة تقفل النفس، إيه الحاجتين اللي لو لمحنا اسمهم في المنيو هنستبعدهم فورًا؟",
+   keywords:[["سمك","السمك"],["بصل","البصل"]],
+   hint:"💡 تلميح: حاجة بتيجي من البحر وحاجة بتخلي اللي بيقطعها يدمّع.",
+   revealAnswer:"السمك والبصل",
+   rightMsg:"بالظبط! خط أحمر من أول ثانية 😂"
+  },
+  {
+   category:"DETAILS 02",
+   q:"في حوار كيس الشيبسي اللي بيحصل فيه خناقات ذوق، إيه الكلمة الزيادة اللي لو لقيتها مكتوبة جنب الجبنة هترفض الكيس وتقول لأ؟",
+   accepted:["متبل","المتبلة","المتبله","متبلة","متبله"],
+   hint:"💡 تلميح: كلمة بتوصف إن الجبنة متبلة بزيادة.",
+   revealAnswer:"المتبلة",
+   rightMsg:"دقة التفاصيل! الجبنة العادية تكسب 😂"
+  },
+  {
+   category:"DETAILS 03",
+   q:"رغم إن مفيش ليك صورة واحدة في الوجود، في حتة فاكهة مستخبية في دراعك من غير ما تروح السوق. إيه هي؟",
+   accepted:["التين","تين","وحمة تين","وحمه تين"],
+   hint:"💡 تلميح: علامة في الدراع واخدة اسم فاكهة صيفية من حرف التاء.",
+   revealAnswer:"التين",
+   rightMsg:"مكشوف عندي حتى من غير ولا صورة 🫣"
+  }
+ ]
+}
+];
+
+const sarcasticWrongReplies = [
+  "لأ يا نجم، ركّز شوية ده سؤال سهل عليك 😂",
+  "إيه ده؟ جرب تاني!",
+  "غلط طبعًا... خد نفس وفكر تاني بدل التسرع ده 🙄",
+  "مش دي خالص! شكلك محتاج كوباية شاي وتفكر بتركيز ☕",
+  "لأ كده هنزعل من بعض... حاول تاني يا فالح 😂"
+];
+
+
+/* ==========================================
+   STATE & STORAGE
+========================================== */
+
+let currentStage = 0;
+let currentQuestion = 0;
+let wrongAttempts = 0;
+
+let completed = JSON.parse(
+ localStorage.getItem("anasCompleted_v4") || "[]"
+);
+
+let soundOn = false;
+let audioContext = null;
+
+const bgMusic = document.getElementById("bgMusic");
+
+if(bgMusic){
+ bgMusic.volume = 0.35;
+}
+
+
+/* ==========================================
+   SAVE PROGRESS
+========================================== */
+
+function saveProgress(){
+ localStorage.setItem(
+  "anasCompleted_v4",
+  JSON.stringify(completed)
+ );
+}
+
+
+/* ==========================================
+   SCREEN CONTROL
+========================================== */
+
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>{
+  s.classList.remove("active");
+ });
+
+ document.getElementById(id).classList.add("active");
+
+ window.scrollTo(0,0);
+}
+
+
+/* ==========================================
+   START LOADING
+   الموسيقى لا تعمل هنا
+========================================== */
+
+function startLoading(){
+
+ // تأكيد إيقاف الموسيقى عند بداية المهمة
+ if(bgMusic){
+  bgMusic.pause();
+  bgMusic.currentTime = 0;
+ }
+
+ showScreen("loading");
+
+ let progress=0;
+
+ const bar=document.getElementById("loadProgress");
+ const status=document.getElementById("loadStatus");
+
+ const messages=[
+  "جاري تجهيز الملفات...",
+  "تم إلغاء الاختيارات عشان نشوف المجهود...",
+  "فك تشفير البيانات...",
+  "تم فتح صلاحية الوصول...",
+  "المهمة جاهزة."
+ ];
+
+ let i=0;
+
+ const interval=setInterval(()=>{
+
+  progress+=20;
+
+  bar.style.width=progress+"%";
+
+  status.textContent=messages[i] || messages[4];
+
+  i++;
+
+  if(progress>=100){
+
+   clearInterval(interval);
+
+   setTimeout(()=>{
+    renderStages();
+    showScreen("mission");
+   },500);
+
+  }
+
+ },450);
+}
+
+
+/* ==========================================
+   RENDER STAGES
+========================================== */
+
+function renderStages(){
+
+ const grid=document.getElementById("stageGrid");
+
+ grid.innerHTML="";
+
+ stages.forEach((s,i)=>{
+
+  const done=completed.includes(i);
+
+  const unlocked=i===0 || completed.includes(i-1);
+
+  const div=document.createElement("div");
+
+  div.className="stage "+(
+   done?"done":unlocked?"":"locked"
+  );
+
+  div.innerHTML=`
+   <div class="icon">${done?"✓":s.icon}</div>
+   <div class="num">0${i+1}</div>
+   <div class="stage-name">
+    ${s.title} (${done?"تم":unlocked?"متاح":"مغلق"})
+   </div>
+  `;
+
+  grid.appendChild(div);
+
+ });
+}
+
+
+/* ==========================================
+   OPEN NEXT STAGE
+========================================== */
+
+function openNextStage(){
+
+ const next=stages.findIndex(
+  (s,i)=>!completed.includes(i)
+ );
+
+ if(next===-1){
+  showScreen("finalCode");
+  return;
+ }
+
+ currentStage=next;
+
+ const s=stages[next];
+
+ document.getElementById("introTag").textContent=
+  "FILE 0"+(next+1);
+
+ document.getElementById("introIcon").textContent=s.icon;
+
+ document.getElementById("introTitle").textContent=s.title;
+
+ document.getElementById("introText").textContent=s.intro;
+
+ showScreen("stageIntro");
+}
+
+
+/* ==========================================
+   BEGIN STAGE
+========================================== */
+
+function beginStage(){
+
+ currentQuestion=0;
+
+ renderQuestion();
+
+ showScreen("quiz");
+}
+
+
+/* ==========================================
+   RENDER QUESTION
+========================================== */
+
+function renderQuestion(){
+
+ const s=stages[currentStage];
+
+ const q=s.questions[currentQuestion];
+
+ wrongAttempts=0;
+
+ document.getElementById("stageLabel").textContent=
+  "FILE 0"+(currentStage+1)+" · "+s.title;
+
+ document.getElementById("questionCounter").textContent=
+  String(currentQuestion+1).padStart(2,"0")+
+  " / "+
+  String(s.questions.length).padStart(2,"0");
+
+ document.getElementById("questionCategory").textContent=
+  q.category;
+
+ document.getElementById("questionText").textContent=
+  q.q;
+
+ document.getElementById("quizProgress").style.width=
+  ((currentQuestion+1)/s.questions.length*100)+"%";
+
+ const input=document.getElementById("answerInput");
+
+ const submitBtn=document.getElementById("submitBtn");
+
+ input.value="";
+
+ input.disabled=false;
+
+ input.style.borderColor="#43516a";
+
+ submitBtn.disabled=false;
+
+ document.getElementById("attemptsBadge").textContent=
+  "عدد المحاولات الغلط: 0";
+
+ document.getElementById("feedback").textContent="";
+
+ document.getElementById("hintBox").classList.add("hidden");
+
+ document.getElementById("revealBox").classList.add("hidden");
+
+ document.getElementById("nextQuestion").classList.add("hidden");
+
+ setTimeout(()=>input.focus(),100);
+}
+
+
+/* ==========================================
+   ENTER KEY
+========================================== */
+
+document.addEventListener("keypress",(e)=>{
+
+ if(
+  e.key==="Enter" &&
+  document.getElementById("quiz").classList.contains("active")
+ ){
+
+  const nextBtn=document.getElementById("nextQuestion");
+
+  if(!nextBtn.classList.contains("hidden")){
+
+   nextQuestion();
+
+  }else if(!document.getElementById("submitBtn").disabled){
+
+   checkUserAnswer();
+
+  }
+
+ }
+
+});
+
+
+/* ==========================================
+   NORMALIZE TEXT
+========================================== */
+
+function normalizeText(str){
+
+ return str.trim().toLowerCase()
+  .replace(/[أإآ]/g,"ا")
+  .replace(/ة/g,"ه")
+  .replace(/ى/g,"ي")
+  .replace(/['’\-_.,!?؟]/g," ")
+  .replace(/\s+/g," ")
+  .trim();
+
+}
+
+
+/* ==========================================
+   CHECK ANSWER
+========================================== */
+
+function isAnswerCorrect(userRaw,q){
+
+ const user=normalizeText(userRaw);
+
+ if(!user)return false;
+
+ if(q.accepted){
+
+  const direct=q.accepted.some(ans=>{
+
+   const normAns=normalizeText(ans);
+
+   return user===normAns || user.includes(normAns);
+
+  });
+
+  if(direct)return true;
+
+ }
+
+ if(q.keywords){
+
+  const allGroupsMatched=q.keywords.every(group=>
+
+   group.some(word=>
+    user.includes(normalizeText(word))
+   )
+
+  );
+
+  if(allGroupsMatched)return true;
+
+ }
+
+ return false;
+}
+
+
+/* ==========================================
+   USER ANSWER
+========================================== */
+
+function checkUserAnswer(){
+
+ const q=stages[currentStage].questions[currentQuestion];
+
+ const input=document.getElementById("answerInput");
+
+ const submitBtn=document.getElementById("submitBtn");
+
+ const feedback=document.getElementById("feedback");
+
+ const hintBox=document.getElementById("hintBox");
+
+ const revealBox=document.getElementById("revealBox");
+
+
+ if(!input.value.trim()){
+
+  feedback.textContent=
+   "اكتب أي حاجة الأول طيب بدل ما تبعتها فاضية 😂";
+
+  feedback.style.color="#f09aa8";
+
+  return;
+ }
+
+
+ if(isAnswerCorrect(input.value,q)){
+
+  input.disabled=true;
+
+  submitBtn.disabled=true;
+
+  input.style.borderColor="#58b78a";
+
+  feedback.textContent=
+   q.rightMsg || "إجابة صحيحة! كده تمام 👏";
+
+  feedback.style.color="#8ed9ad";
+
+  document.getElementById("nextQuestion")
+   .classList.remove("hidden");
+
+  playTone(650,.12);
+
+ }else{
+
+  wrongAttempts++;
+
+  document.getElementById("attemptsBadge").textContent=
+   "عدد المحاولات الغلط: "+wrongAttempts;
+
+  input.style.borderColor="#bd5365";
+
+  playTone(180,.18);
+
+  const randomSarcasm=
+   sarcasticWrongReplies[
+    Math.floor(Math.random()*sarcasticWrongReplies.length)
+   ];
+
+  feedback.textContent=randomSarcasm;
+
+  feedback.style.color="#f09aa8";
+
+
+  if(wrongAttempts>=2 && q.hint){
+
+   hintBox.textContent=q.hint;
+
+   hintBox.classList.remove("hidden");
+
+  }
+
+
+  if(wrongAttempts>=4){
+
+   revealBox.innerHTML=
+    "خلاص صعبت عليا 😂 اكتب الإجابة دي عشان تعدّي: "+
+    "<strong style='color:#d9b76c'>"+
+    q.revealAnswer+
+    "</strong>";
+
+   revealBox.classList.remove("hidden");
+
+  }
+
+ }
+
+}
+
+
+/* ==========================================
+   NEXT QUESTION
+========================================== */
+
+function nextQuestion(){
+
+ if(
+  currentQuestion<
+  stages[currentStage].questions.length-1
+ ){
+
+  currentQuestion++;
+
+  renderQuestion();
+
+ }else{
+
+  completeStage();
+
+ }
+
+}
+
+
+/* ==========================================
+   COMPLETE STAGE
+========================================== */
+
+function completeStage(){
+
+ if(!completed.includes(currentStage)){
+
+  completed.push(currentStage);
+
+  saveProgress();
+
+ }
+
+ const totalQuestions=stages.reduce(
+  (sum,stage)=>sum+stage.questions.length,
+  0
+ );
+
+ const solvedQuestions=completed.reduce(
+  (sum,index)=>sum+stages[index].questions.length,
+  0
+ );
+
+ document.getElementById("completedCount").textContent=
+  solvedQuestions+"/"+totalQuestions;
+
+ document.getElementById("completeText").textContent=
+  "أنهيت ملف: "+stages[currentStage].title;
+
+ showScreen("stageComplete");
+
+}
+
+
+/* ==========================================
+   RETURN TO MISSION
+========================================== */
+
+function returnToMission(){
+
+ renderStages();
+
+ showScreen("mission");
+
+}
+
+
+/* ==========================================
+   FINAL CODE
+   MUSIC STARTS ONLY HERE
+========================================== */
+
+function checkCode(){
+
+ const input=document.getElementById("secretCode").value.trim();
+
+ const feedback=document.getElementById("codeFeedback");
+
+
+ if(input==="260220260624"){
+
+  feedback.textContent=
+   "تم فك التشفير بنجاح... ❤️";
+
+  feedback.style.color="#8ed9ad";
+
+
+  // تشغيل الأغنية عند الضغط على فك التشفير
+  // وبعد التأكد من صحة الشفرة فقط
+
+  if(bgMusic){
+
+   bgMusic.currentTime=0;
+
+   bgMusic.volume=0.35;
+
+   const playPromise=bgMusic.play();
+
+   if(playPromise!==undefined){
+
+    playPromise.catch(error=>{
+
+     console.log("Audio playback failed:",error);
+
+     feedback.textContent=
+      "تم فك التشفير! لكن تعذر تشغيل الموسيقى.";
+
+    });
+
+   }
+
+  }
+
+
+  playTone(850,.2);
+
+
+  setTimeout(()=>{
+
+   showScreen("final");
+
+   updateCountdown();
+
+  },900);
+
+
+ }else{
+
+  feedback.textContent=
+   "الشفرة مش مظبوطة... راجع التاريخ والوقت تاني.";
+
+  feedback.style.color="#f09aa8";
+
+  playTone(180,.18);
+
+ }
+
+}
+
+
+/* ==========================================
+   COUNTDOWN TO JANUARY 7, 2027
+========================================== */
+
+function updateCountdown(){
+
+ const target=
+  new Date("2027-01-07T00:00:00+02:00").getTime();
+
+ const now=Date.now();
+
+ let diff=target-now;
+
+
+ if(diff<=0){
+
+  document.getElementById("birthdayStatus").textContent=
+   "النهارده يومك! كل سنة وإنت طيب 🎂";
+
+  document.getElementById("countdown")
+   .classList.add("hidden");
+
+  return;
+
+ }
+
+
+ const days=Math.floor(
+  diff/(1000*60*60*24)
+ );
+
+ diff%=1000*60*60*24;
+
+
+ const hours=Math.floor(
+  diff/(1000*60*60)
+ );
+
+ diff%=1000*60*60;
+
+
+ const minutes=Math.floor(
+  diff/(1000*60)
+ );
+
+ const seconds=Math.floor(
+  (diff%(1000*60))/1000
+ );
+
+
+ document.getElementById("days").textContent=days;
+
+ document.getElementById("hours").textContent=hours;
+
+ document.getElementById("minutes").textContent=minutes;
+
+ document.getElementById("seconds").textContent=seconds;
+
+
+ document.getElementById("birthdayStatus").textContent=
+  "العد التنازلي ليوم 7 يناير 2027";
+
+}
+
+
+setInterval(updateCountdown,1000);
+
+
+/* ==========================================
+   OPTIONAL SOUND EFFECTS ONLY
+========================================== */
+
+function toggleSound(){
+
+ soundOn=!soundOn;
+
+ document.getElementById("soundBtn").textContent=
+  "تشغيل المؤثرات الصوتية: "+(soundOn?"ON":"OFF");
+
+ if(soundOn){
+
+  playTone(500,.12);
+
+ }
+
+}
+
+
+function playTone(freq,duration){
+
+ if(!soundOn)return;
+
+ try{
+
+  audioContext=audioContext||
+   new (window.AudioContext||window.webkitAudioContext)();
+
+  const oscillator=audioContext.createOscillator();
+
+  const gain=audioContext.createGain();
+
+  oscillator.connect(gain);
+
+  gain.connect(audioContext.destination);
+
+  oscillator.frequency.value=freq;
+
+  gain.gain.setValueAtTime(
+   .06,
+   audioContext.currentTime
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+   .001,
+   audioContext.currentTime+duration
+  );
+
+  oscillator.start();
+
+  oscillator.stop(
+   audioContext.currentTime+duration
+  );
+
+ }catch(e){}
+
+}
+
+
+/* ==========================================
+   RESET PROJECT
+   إيقاف الموسيقى عند إعادة التحقيق
+========================================== */
+
+function resetProject(){
+
+ // إيقاف الأغنية وإعادتها للبداية
+
+ if(bgMusic){
+
+  bgMusic.pause();
+
+  bgMusic.currentTime=0;
+
+ }
+
+ localStorage.removeItem("anasCompleted_v4");
+
+ completed=[];
+
+ currentStage=0;
+
+ currentQuestion=0;
+
+ document.getElementById("secretCode").value="";
+
+ document.getElementById("codeFeedback").textContent="";
+
+ renderStages();
+
+ showScreen("start");
+
+}
+
+</script>
+</body>
+</html>
